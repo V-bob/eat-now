@@ -28,9 +28,9 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="/eat-now/assets/index-DEDvUr_d.js"></script>
-    <link rel="stylesheet" crossorigin href="/eat-now/assets/index-DBGqQkqW.css">
-    <meta name="eat-now-build" content="6c75633 2026-11-30">
+    <script type="module" crossorigin src="/eat-now/assets/index-DAo0dKgq.js"></script>
+    <link rel="stylesheet" crossorigin href="/eat-now/assets/index-Ce5t-rk0.css">
+    <meta name="eat-now-build" content="7000c52 2026-12-01">
   </head>
   <body>
     <button id="skip-to-list" type="button" class="skip-link">Skip to the list of places</button>
@@ -164,6 +164,12 @@
             Only places I rated or wrote a note about
           </label>
         </div>
+        <div class="filter-group" id="not-tried-group">
+          <label class="check-row" for="not-tried-input">
+            <input id="not-tried-input" type="checkbox" />
+            Only places I haven't tried (not rated, noted, or eaten at)
+          </label>
+        </div>
         <div class="filter-group" id="budget-group">
           <label class="filter-label" for="budget-input">Budget per meal</label>
           <div class="budget-row">
@@ -189,7 +195,7 @@
           <li><span class="legend-dot is-closed" aria-hidden="true"></span>Closed</li>
           <li><span class="legend-dot is-unknown" aria-hidden="true"></span>Hours unknown</li>
           <li><span class="legend-dot is-you" aria-hidden="true"></span>You</li>
-          <li><span class="legend-dot is-mine" aria-hidden="true"></span>Rated or noted by you</li>
+          <li><span class="legend-dot is-mine" aria-hidden="true"></span>Rated, noted, or eaten at by you</li>
         </ul>
         <p id="list-summary" class="budget-note list-summary" tabindex="-1"></p>
         <p id="just-hidden" class="note-deleted" role="status" hidden>
@@ -310,6 +316,10 @@
           <button id="eaten-undo" type="button" class="link-button">Undo</button>
         </p>
         <ul id="eaten-list" class="notes-list"></ul>
+        <div id="eaten-share" class="notes-share">
+          <span id="eaten-share-button"></span>
+          <p id="eaten-share-status" class="budget-note" role="status"></p>
+        </div>
       </details>
       <details id="hidden-group" class="notes-group" hidden>
         <summary id="hidden-title">Hidden places</summary>
