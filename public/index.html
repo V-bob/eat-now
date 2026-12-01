@@ -28,9 +28,9 @@
         }
       })();
     </script>
-    <script type="module" crossorigin src="/eat-now/assets/index-nkyGQJB3.js"></script>
-    <link rel="stylesheet" crossorigin href="/eat-now/assets/index-C3aB9SZi.css">
-    <meta name="eat-now-build" content="e4f0356 2026-11-30">
+    <script type="module" crossorigin src="/eat-now/assets/index-LDfboBDB.js"></script>
+    <link rel="stylesheet" crossorigin href="/eat-now/assets/index-Co64mkeE.css">
+    <meta name="eat-now-build" content="4c7730b 2026-11-30">
   </head>
   <body>
     <button id="skip-to-list" type="button" class="skip-link">Skip to the list of places</button>
@@ -91,6 +91,10 @@
         <button id="welcome-close" type="button" class="primary-button">Got it</button>
       </section>
       <section class="filters" id="filters" aria-label="Filters">
+        <div class="filter-group" id="top-rated-group" hidden>
+          <span class="filter-label" id="top-rated-label">Your top rated, open now</span>
+          <div id="top-rated" class="chip-row" role="group" aria-labelledby="top-rated-label"></div>
+        </div>
         <div class="filter-group" id="recent-group" hidden>
           <div class="recent-head">
             <span class="filter-label" id="recent-label">Recently opened</span>
@@ -180,6 +184,10 @@
           <li><span class="legend-dot is-mine" aria-hidden="true"></span>Rated or noted by you</li>
         </ul>
         <p id="list-summary" class="budget-note list-summary" tabindex="-1"></p>
+        <div id="share-open" class="share-open" hidden>
+          <span id="share-open-button"></span>
+          <p id="share-open-status" class="budget-note" role="status"></p>
+        </div>
         <ul id="place-list" class="place-list" aria-label="Places to eat, closest first"></ul>
         <button type="button" id="show-more" class="link-button show-more" hidden>Show more places</button>
       </section>
