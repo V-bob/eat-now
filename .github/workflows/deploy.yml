@@ -1,3 +1,5 @@
+# The public site's own workflow. It lives here so it's reviewed and tested with the app;
+# `npm run deploy` copies it to .github/workflows/deploy.yml in V-bob/eat-now, where it runs.
 name: Publish Eat Now
 
 on:
@@ -23,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://v-bob.github.io/eat-now/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,5 +45,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - id: deployment
+      # About 4 runs in 14 failed here in Nov 2026: this step looks for the upload within a second,
+      # and GitHub sometimes hasn't listed it yet ("Found 0 artifact(s)"). So wait, and try again.
+      - id: first_try
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before trying again
+        if: steps.first_try.outcome == 'failure'
+        run: sleep 60
+      - id: second_try
+        if: steps.first_try.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait longer before the last try
+        if: steps.second_try.outcome == 'failure'
+        run: sleep 180
+      # The last try isn't allowed to fail quietly: if it fails, the run fails.
+      - id: last_try
+        if: steps.second_try.outcome == 'failure'
         uses: actions/deploy-pages@v4
